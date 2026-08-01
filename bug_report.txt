@@ -1,0 +1,164 @@
+		Ray Bassoo
+		Bug Fix Txt - Reference student_records_fixed.py for Line.
+
+------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------
+
+Bug #: 		1
+Type: 		Crash
+Line:	 	90
+
+Original: 	csv_reader = csv.DictReader(csv_file) 
+		csv_file.close()
+
+Fixed: 		csv.file.close() is placed after for loop.
+		
+Symptom: 	CSV file closed before read: "ValueError: I/O operation on closed file."
+
+Explanation: 	The CSV file closed before attempting to read any records. 
+		Moving "csv_file.close()" after the loop enables the records to be read.
+
+------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------
+
+Bug #: 		2
+Type: 		Crash
+Line:	 	157
+
+Original: 	print(f"  Student ID    : {found_student['Student_ID']}").
+
+Fixed: 		Student_ID changed to StudentID.
+
+Symptom: 	Searching for a student caused the program to crash with a "KeyError".
+
+Explanation: 	Student_ID does not exist incorrect Dictionary key. The dictionary key used is "StudentID".
+		The program crashed because of the non-existent key "Student_ID".
+
+------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------
+
+Bug #: 		3
+Type: 		Logic
+Line:	 	91
+
+Original: 	Option 2 No data Loaded	.
+
+Fixed: 		csv_loaded set to True. "csv_loaded = True".
+
+Symptom: 	Options 2 and 3 when selected displayed no data was loaded.
+
+Explanation: 	The "csv_loaded" has to be updated after successfully loaded. 
+
+------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------
+
+Bug #: 		4
+Type: 		Logic
+Line:	 	67
+
+Original: 	Duplicates records created by CSV loading more than once.
+
+Fixed: 		student_records.clear()
+		
+Symptom: 	Duplicated records when loading the CSV file multiple times.
+
+Explanation: 	clear() the list before load prevents duplicate entries.
+
+------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------
+
+Bug #: 		5
+Type: 		Logic
+Line:	 	123
+
+Original: 	All Student # set to 1	
+
+Fixed: 		row_number +=1 increments student #.
+		
+Symptom: 	Sequential numbering absent, displayed row number 1 for every record.
+Explanation: 	"row_number += 1" counter enabled incremental numbering.
+
+------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------
+
+Bug #: 		6
+Type: 		Logic
+Line:	 	138
+
+Original: 	search_id = input("Enter the Student ID to search for: ").strip()
+
+Fixed: 		search_id = input("Enter the Student ID to search for: ").strip().upper()
+
+Symptom: 	Search ID has to be upper, a valid student ID in lowercase cannot locate record.
+
+Explanation: 	search_id...()upper converts to uppercase before comparison.
+
+------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------
+
+Bug #: 		7
+Type: 		Logic
+Line:	 	141
+
+Original: 	found_student never intialised
+
+Fixed: 		found_student = None
+
+Symptom: 	Creates a false positive, Incorrectly displayed a previous search result. 
+
+Explanation: 	Adding "found_student = None" enabled a reset for a new search.
+
+------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------
+
+Bug #: 		8
+Type: 		Logic
+Line:	 	167
+
+Original: 	Integer to string comparison
+
+Fixed: 		== "4" replaces == 4
+
+Symptom: 	Selecting menu option 4 did not exit the program.
+
+Explanation: 	Compared a string to the integer, rather than string to string.
+
+------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------
+
+Bug #: 		9
+Type: 		Subtle Logic
+Line(s): 	143
+
+Original: 	Accessing an index beyond the end of list.
+
+Fixed: 		remove = from... while search_index < len(student_records):
+
+Symptom: 	Searching for "S9999" accesses index beyond the end of the list, produced "IndexError". 
+
+Explanation: 	"<" removes accessing an invalid index.
+
+------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------
+
+Bug #: 		10
+Type: 		Subtle Logic
+Line(s): 	146
+Original: 	Search for all records resulted a longer execution time.
+		
+Fixed: 		search_index=len(student_records) -1, replaced with break 
+		
+Symptom: 	The search goes through all student records, slowing down the program execution.
+Explanation: 	"break" exits the loop as match is found, improving efficiency. 
+
+------------------------------------------------------------------------------------------------------------
+------------------------------------------------------------------------------------------------------------
+
+
+
+
+
+
+	
+
+		
